@@ -1,6 +1,6 @@
 # Military Loading Screen - FiveM ESX Legacy
 
-Ein militaerisch gestaltetes Loading Screen fuer FiveM ESX Legacy Server.
+Ein Miliatry gestaltetes Loading Screen fuer FiveM ESX Legacy Server.
 
 ## Installation
 
