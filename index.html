@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Military Loading Screen</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Black+Ops+One&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hintergrund Video -->
+    <div class="bg-video-container">
+        <video id="bgVideo" autoplay muted loop playsinline>
+            <source src="BG.mp4" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Hauptcontainer -->
+    <div class="loading-container">
+        <!-- Header mit Server Name -->
+        <div class="header">
+            <div class="military-badge">
+                <div class="badge-icon">&#9733;</div>
+            </div>
+            <h1 class="server-name" id="serverName">Operation Defender Network</h1>
+            <p class="server-tagline" id="serverTagline">DUTY. HONOR. COUNTRY.</p>
+        </div>
+
+        <!-- Ladebalken Bereich -->
+        <div class="loading-section">
+            <div class="loading-bar-container">
+                <div class="loading-bar">
+                    <div class="loading-bar-fill" id="loadingBar"></div>
+                    <div class="loading-bar-glow"></div>
+                </div>
+                <div class="loading-percentage" id="loadingPercentage">0%</div>
+            </div>
+            <div class="loading-tip" id="loadingTip">Bereite dich auf den Einsatz vor...</div>
+        </div>
+
+        <!-- Music Player -->
+        <div class="music-player">
+            <div class="player-controls">
+                <button class="player-btn" id="prevBtn" title="Zurueck">&#9664;</button>
+                <button class="player-btn play-btn" id="playBtn" title="Play/Pause">&#9654;</button>
+                <button class="player-btn" id="nextBtn" title="Vor">&#9654;</button>
+            </div>
+            <div class="volume-control">
+                <span class="volume-icon" id="volumeIcon">&#128266;</span>
+                <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="50">
+            </div>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="footer-info">
+            <div class="footer-item">
+                <span class="footer-icon">&#128274;</span>
+                <span>
+                     © United-System
+                </span>
+            </div>
+            <div class="footer-item">
+                <span class="footer-icon">&#128101;</span>
+                <span id="playerCount">Codet With ❤️ By SirExelon</span>
+            </div>
+            <div class="footer-item">
+                <span class="footer-icon">&#9201;</span>
+                <span id="currentDate"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scanline Effekt -->
+    <div class="scanlines"></div>
+
+    <!-- Corner Decorations -->
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

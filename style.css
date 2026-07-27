@@ -1,0 +1,413 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --military-green: #2d4a22;
+    --military-dark: #1a2e14;
+    --military-accent: #4a7c3f;
+    --military-gold: #c4a94d;
+    --military-red: #8b1a1a;
+    --text-primary: #e8e8e8;
+    --text-secondary: #a0a0a0;
+    --border-color: #3d5a2f;
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif;
+    background: #0a0f08;
+    color: var(--text-primary);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* Hintergrund Video */
+.bg-video-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+}
+
+.bg-video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 15, 8, 0.85) 0%,
+        rgba(26, 46, 20, 0.7) 50%,
+        rgba(10, 15, 8, 0.85) 100%
+    );
+}
+
+/* Scanlines */
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.15),
+        rgba(0, 0, 0, 0.15) 1px,
+        transparent 1px,
+        transparent 2px
+    );
+}
+
+.scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 0%,
+        rgba(0, 0, 0, 0.4) 100%
+    );
+}
+
+/* Corner Decorations */
+.corner-decor {
+    position: fixed;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--military-accent);
+    z-index: 100;
+    opacity: 0.6;
+}
+
+.corner-decor.top-left {
+    top: 20px;
+    left: 20px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner-decor.top-right {
+    top: 20px;
+    right: 20px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner-decor.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner-decor.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    border-left: none;
+    border-top: none;
+}
+
+/* Hauptcontainer */
+.loading-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    padding: 40px 60px;
+    z-index: 10;
+}
+
+/* Header */
+.header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.military-badge {
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--military-gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    background: rgba(196, 169, 77, 0.1);
+    animation: pulse-badge 2s ease-in-out infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% { box-shadow: 0 0 10px rgba(196, 169, 77, 0.3); }
+    50% { box-shadow: 0 0 25px rgba(196, 169, 77, 0.6); }
+}
+
+.badge-icon {
+    font-size: 36px;
+    color: var(--military-gold);
+}
+
+.server-name {
+    font-family: 'Black Ops One', cursive;
+    font-size: 48px;
+    color: var(--military-gold);
+    text-shadow: 
+        0 0 10px rgba(196, 169, 77, 0.5),
+        2px 2px 4px rgba(0, 0, 0, 0.8);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.server-tagline {
+    font-size: 18px;
+    color: var(--text-secondary);
+    letter-spacing: 8px;
+    text-transform: uppercase;
+}
+
+/* Loading Section */
+.loading-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.loading-bar-container {
+    position: relative;
+}
+
+.loading-bar {
+    position: relative;
+    height: 8px;
+    background: rgba(45, 74, 34, 0.4);
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--military-green), var(--military-accent));
+    transition: width 0.3s ease;
+    position: relative;
+}
+
+.loading-bar-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.loading-bar-glow {
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: linear-gradient(90deg, transparent, rgba(74, 124, 63, 0.3), transparent);
+    filter: blur(4px);
+}
+
+.loading-percentage {
+    text-align: right;
+    font-size: 14px;
+    color: var(--military-accent);
+    margin-top: 8px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.loading-tip {
+    text-align: center;
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin-top: 20px;
+    font-style: italic;
+    animation: fade-text 3s ease-in-out infinite;
+}
+
+@keyframes fade-text {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+}
+
+/* Music Player */
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    right: 40px;
+    width: 160px;
+    background: rgba(26, 46, 20, 0.85);
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    backdrop-filter: blur(10px);
+}
+
+.player-controls {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.player-btn {
+    background: rgba(45, 74, 34, 0.5);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player-btn:hover {
+    background: var(--military-accent);
+    border-color: var(--military-accent);
+}
+
+.player-btn.play-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.player-btn.play-btn.playing {
+    background: var(--military-gold);
+    border-color: var(--military-gold);
+    color: var(--military-dark);
+}
+
+.volume-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.volume-icon {
+    font-size: 12px;
+    cursor: pointer;
+    min-width: 16px;
+    text-align: center;
+}
+
+.volume-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--military-dark);
+    outline: none;
+    cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--military-accent);
+    border: 2px solid var(--military-gold);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+    background: var(--military-gold);
+    transform: scale(1.2);
+}
+
+.playlist {
+    margin-top: 8px;
+}
+
+/* Footer Info */
+.footer-info {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+}
+
+.footer-icon {
+    font-size: 14px;
+    color: var(--military-accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .loading-container {
+        padding: 20px 30px;
+    }
+    
+    .server-name {
+        font-size: 32px;
+    }
+    
+    .music-player {
+        right: 20px;
+        bottom: 20px;
+        width: 140px;
+    }
+    
+    .footer-info {
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    
+    .corner-decor {
+        width: 40px;
+        height: 40px;
+    }
+}
